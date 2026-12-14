@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
-export default function Contact() {
+export default function Contact({ embedded = false }) {
     const [message, setMessage] = useState('')
     const [formMessage, setFormMessage] = useState('')
 
@@ -11,7 +11,7 @@ export default function Contact() {
     }
 
     return (
-        <section className="relative isolate -mx-6 -my-6 flex min-h-[calc(100vh-4.25rem)] items-center justify-center overflow-hidden bg-slate-50/60 px-4 py-10 animate-bounce-in sm:px-6 sm:py-12 lg:py-16">
+        <section id="contact" className={`relative isolate flex min-h-[calc(100vh-4.25rem)] items-center justify-center overflow-hidden bg-slate-50/60 px-4 py-10 animate-bounce-in sm:px-6 sm:py-12 lg:py-16 scroll-mt-24 ${embedded ? '' : '-mx-6 -my-6'}`}>
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute left-1/2 top-1/2 h-[min(75vw,36rem)] w-[min(75vw,36rem)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/10 blur-[100px] animate-pulse-glow sm:blur-[140px]"

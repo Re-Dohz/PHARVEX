@@ -1,13 +1,28 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useAuth } from '../auth/AuthContext'
 
 export default function Login() {
     const [showPassword, setShowPassword] = useState(false)
     const [formMessage, setFormMessage] = useState('')
+    const { signIn } = useAuth()
+    const location = useLocation()
+    const navigate = useNavigate()
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault()
-        setFormMessage('Authentication is not connected yet. Your details were not submitted.')
+        const formData = new FormData(event.currentTarget)
+        setFormMessage('')
+
+        try {
+            await signIn({
+                email: formData.get('email'),
+                password: formData.get('password'),
+            })
+            navigate(location.state?.from?.pathname || '/', { replace: true })
+        } catch (error) {
+            setFormMessage(error instanceof Error ? error.message : 'Unable to sign in. Please try again.')
+        }
     }
 
     return (
@@ -31,6 +46,9 @@ export default function Login() {
                     </h1>
                     <p className="mt-2 text-sm text-slate-600">
                         Access your PHARVEX medical dashboard
+                    </p>
+                    <p className="mt-2 text-xs leading-relaxed text-amber-700">
+                        Demo only: accounts are stored in this browser and do not provide production security.
                     </p>
                 </div>
 
@@ -109,7 +127,7 @@ export default function Login() {
 
                 <p className="mt-8 text-center text-sm text-slate-600">
                     Don&apos;t have an account?{' '}
-                    <Link to="/signup" className="font-bold text-blue-600 transition-colors hover:text-blue-700 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                    <Link to="/signup" state={location.state} className="font-bold text-blue-600 transition-colors hover:text-blue-700 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
                         Create account
                     </Link>
                 </p>

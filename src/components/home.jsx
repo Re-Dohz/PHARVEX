@@ -1,9 +1,9 @@
 import personCutout from '../assets/landingpage-cutout.png'
 import { Link } from 'react-router-dom'
 
-export default function Home() {
+export default function Home({ embedded = false }) {
     return (
-        <section className="relative -mx-6 -my-6 grid grid-cols-1 overflow-hidden bg-slate-50/60 py-12 animate-bounce-in lg:min-h-[calc(100vh-4.3125rem)] lg:grid-cols-2 lg:py-20">
+        <section id="home" className={`relative grid grid-cols-1 overflow-hidden bg-slate-50/60 py-12 animate-bounce-in lg:min-h-[calc(100vh-4.3125rem)] lg:grid-cols-2 lg:py-20 scroll-mt-24 ${embedded ? '' : '-mx-6 -my-6'}`}>
             <div className="flex items-center bg-slate-50 px-6 py-14 sm:px-12 lg:pr-32 lg:pl-14 xl:pl-20">
                 <div className="hero-copy mx-auto flex w-full max-w-xl flex-col items-start lg:mx-0 lg:max-w-[19rem] xl:max-w-[16.5rem]">
                     <span className="mb-6 inline-block rounded-full bg-blue-100 px-4 py-1.5 text-sm font-semibold text-blue-700 transition-colors duration-300 hover:bg-blue-200">
@@ -20,7 +20,7 @@ export default function Home() {
                         <Link to="/login" className="rounded-full bg-blue-600 px-7 py-3.5 text-center font-semibold text-white shadow-lg shadow-blue-500/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-xl active:translate-y-0 xl:w-full">
                             Talk to a Doctor
                         </Link>
-                        <Link to="/login" className="rounded-full border border-slate-300 px-7 py-3.5 text-center font-semibold text-slate-800 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-white active:translate-y-0 xl:w-full">
+                        <Link to="/find-a-facility" className="rounded-full border border-slate-300 px-7 py-3.5 text-center font-semibold text-slate-800 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-white active:translate-y-0 xl:w-full">
                             Find nearby Clinic
                         </Link>
                     </div>

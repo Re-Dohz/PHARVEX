@@ -1,5 +1,12 @@
 import { Link } from 'react-router-dom';
 
+const footerLinks = [
+    { label: 'Home', hash: '#home' },
+    { label: 'About', hash: '#about' },
+    { label: 'Services', hash: '#services' },
+    { label: 'Contact', hash: '#contact' },
+];
+
 export default function Footer() {
     return (
         <footer className="w-full border-t border-slate-100 bg-white px-6 py-6 text-sm">
@@ -12,10 +19,15 @@ export default function Footer() {
                 </div>
 
                 <nav aria-label="Footer navigation" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-slate-700">
-                    <Link to="/" className="transition-colors hover:text-blue-600">Home</Link>
-                    <Link to="/about" className="transition-colors hover:text-blue-600">About</Link>
-                    <Link to="/contact" className="transition-colors hover:text-blue-600">Contact</Link>
-                    <Link to="/services" className="transition-colors hover:text-blue-600">Services</Link>
+                    {footerLinks.map((item) => (
+                        <Link
+                            key={item.hash}
+                            to={`/${item.hash}`}
+                            className="relative py-1 transition-colors after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-blue-600 after:transition-all after:duration-300 hover:text-blue-600 hover:after:w-full"
+                        >
+                            {item.label}
+                        </Link>
+                    ))}
                 </nav>
 
                 <p className="text-center text-slate-500">&copy; 2026 PHARVEX. All rights reserved.</p>

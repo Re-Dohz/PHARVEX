@@ -19,9 +19,9 @@ const values = [
     },
 ]
 
-export default function About() {
+export default function About({ embedded = false }) {
     return (
-        <section className="relative -mx-6 -my-6 min-h-[calc(100vh-4.25rem)] overflow-hidden bg-slate-50/60 py-16 animate-bounce-in lg:py-24">
+        <section id="about" className={`relative min-h-[calc(100vh-4.25rem)] overflow-hidden bg-slate-50/60 py-16 animate-bounce-in lg:py-24 scroll-mt-24 ${embedded ? '' : '-mx-6 -my-6'}`}>
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute left-1/2 top-1/4 h-[min(75vw,38rem)] w-[min(75vw,38rem)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/10 blur-[100px] animate-pulse-glow sm:blur-[150px]"

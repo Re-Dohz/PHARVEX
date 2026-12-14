@@ -1,11 +1,15 @@
 @import "tailwindcss";
 
+html {
+  scroll-behavior: smooth;
+}
+
 :where(h1, h2, h3, h4, h5, h6, p, li, dt, dd, label, span:not([aria-hidden="true"])):not(a span):not(button span):not(.text-white):not(.text-blue-100) {
   transition: color 220ms ease;
 }
 
 :where(h1, h2, h3, h4, h5, h6, p, li, dt, dd, label, span:not([aria-hidden="true"])):not(a span):not(button span):not(.text-white):not(.text-blue-100):hover {
-  color: var(--color-blue-700);
+  color: var(--color-slate-700);
 }
 
 main img {
@@ -111,6 +115,10 @@ main img:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .animate-entrance,
   .animate-bounce-in,
   .animate-float,
